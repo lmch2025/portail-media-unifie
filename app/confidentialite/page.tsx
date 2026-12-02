@@ -30,7 +30,7 @@ export default function ConfidentialitePage() {
       <section className="prose prose-slate max-w-none space-y-6 text-slate-700 leading-relaxed">
         <h2 className="text-xl font-bold text-slate-900">1. Principes Fondamentaux</h2>
         <p>
-          Kidenzo Media applique un principe strict de <strong>minimisation des données</strong> : nous ne collectons aucune donnée nominative superflue. La navigation et la consultation des 1 400+ articles et simulateurs du portail sont 100 % libres et anonymes, sans création de compte obligatoire.
+          Kidenzo Media applique un principe strict de <strong>minimisation des données</strong> : nous ne collectons aucune donnée nominative superflue. La navigation et la consultation de nos guides, comparatifs et dossiers sont 100 % libres et anonymes, sans création de compte obligatoire.
         </p>
 
         <h2 className="text-xl font-bold text-slate-900 pt-4">2. Données Collectées lors des Contacts</h2>

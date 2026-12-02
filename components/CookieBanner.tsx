@@ -30,38 +30,37 @@ export default function CookieBanner() {
   return (
     <aside
       aria-label="Gestion des cookies et confidentialité"
-      className="fixed bottom-0 inset-x-0 z-50 p-4 sm:p-6 bg-slate-900/95 backdrop-blur-md text-white border-t border-slate-800 shadow-2xl transition-all animate-in fade-in slide-in-from-bottom duration-300"
+      className="fixed bottom-4 left-4 right-4 sm:right-auto sm:left-6 sm:max-w-lg z-50 p-5 bg-slate-900/95 backdrop-blur-md text-white rounded-2xl border border-slate-700/80 shadow-2xl"
     >
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-        <div className="flex items-start space-x-3 text-sm text-slate-300">
-          <span className="text-2xl shrink-0 mt-0.5">🍪</span>
+      <div className="space-y-3">
+        <div className="flex items-start space-x-3 text-xs sm:text-sm text-slate-300">
+          <span className="text-xl shrink-0 mt-0.5">🍪</span>
           <p className="leading-relaxed">
             <strong className="text-white font-semibold">Respect de votre vie privée :</strong>{" "}
-            Kidenzo Media utilise des cookies techniques, de mesure d&apos;audience et de personnalisation publicitaire{" "}
-            (partenaire officiel <strong>Google AdSense</strong>) pour financer la gratuité de nos guides et simulateurs.{" "}
+            Kidenzo Media utilise des cookies de mesure d&apos;audience et de publicité (Google AdSense) pour maintenir l&apos;accès gratuit à nos guides.{" "}
             <Link
               href="/confidentialite"
               className="text-blue-400 hover:text-blue-300 underline font-medium"
             >
-              En savoir plus sur notre politique de confidentialité &rarr;
+              Politique de confidentialité
             </Link>
           </p>
         </div>
 
-        <div className="flex items-center gap-3 shrink-0 w-full md:w-auto justify-end">
+        <div className="flex items-center gap-2.5 justify-end">
           <button
             onClick={handleDecline}
             type="button"
-            className="flex-1 md:flex-none px-4 py-2.5 rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700 text-xs sm:text-sm font-semibold text-slate-300 transition"
+            className="px-3.5 py-2 rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300 transition min-h-[40px]"
           >
-            Continuer sans accepter
+            Refuser
           </button>
           <button
             onClick={handleAccept}
             type="button"
-            className="flex-1 md:flex-none px-6 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-xs sm:text-sm font-bold text-white shadow-md transition transform active:scale-95"
+            className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-xs font-bold text-white shadow-sm transition min-h-[40px]"
           >
-            ✓ Tout Accepter
+            ✓ Accepter
           </button>
         </div>
       </div>

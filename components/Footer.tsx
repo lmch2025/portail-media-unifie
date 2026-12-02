@@ -103,6 +103,9 @@ export default function Footer() {
             <Link href="/confidentialite" className="hover:text-blue-400 transition font-medium">
               Confidentialité &amp; RGPD
             </Link>
+            <Link href="/conditions-utilisation" className="hover:text-blue-400 transition font-medium">
+              Conditions d&apos;Utilisation
+            </Link>
             <Link href="/affiliation" className="hover:text-blue-400 transition font-medium">
               Transparence &amp; Affiliation
             </Link>

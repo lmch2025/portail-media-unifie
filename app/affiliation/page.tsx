@@ -30,7 +30,7 @@ export default function AffiliationPage() {
       <section className="prose prose-slate max-w-none space-y-6 text-slate-700 leading-relaxed">
         <h2 className="text-xl font-bold text-slate-900">1. Notre Modèle Économique</h2>
         <p>
-          L&apos;accès à l&apos;ensemble de nos 1 400+ articles, comparatifs, guides de démarches et simulateurs est <strong>100 % gratuit pour tous nos lecteurs</strong>. Afin de financer les coûts d&apos;infrastructure serveurs, les tests d&apos;équipements en laboratoire et la rémunération de nos rédacteurs et consultants, notre portail participe à plusieurs programmes d&apos;affiliation rigoureusement sélectionnés.
+          L&apos;accès à l&apos;ensemble de nos guides, comparatifs, fiches de démarches et dossiers est <strong>100 % gratuit pour tous nos lecteurs</strong>. Afin de financer les coûts d&apos;infrastructure serveurs, les tests d&apos;équipements en laboratoire et la rémunération de nos rédacteurs et consultants, notre portail participe à plusieurs programmes d&apos;affiliation rigoureusement sélectionnés.
         </p>
 
         <h2 className="text-xl font-bold text-slate-900 pt-4">2. Programme Partenaires Amazon (Amazon Associates)</h2>

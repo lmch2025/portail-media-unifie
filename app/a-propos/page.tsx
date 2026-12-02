@@ -26,7 +26,7 @@ export default function AProposPage() {
     "@context": "https://schema.org",
     "@type": "AboutPage",
     "name": "À Propos de Kidenzo Media",
-    "description": "Portail média indépendant de référence couvrant 33 thématiques silotées.",
+    "description": "Portail média indépendant de référence couvrant 32 thématiques spécialisées.",
     "url": "https://www.kidenzo.store/a-propos",
     "publisher": {
       "@type": "Organization",
@@ -67,7 +67,7 @@ export default function AProposPage() {
             Notre Mission Éditoriale
           </h2>
           <p>
-            Fondé avec la conviction que l&apos;information pratique doit être accessible sans jargon et sans zone d&apos;ombre, <strong>Kidenzo Media</strong> structure ses publications autour de 33 pôles d&apos;expertise spécialisés. Qu&apos;il s&apos;agisse de préparer un concours de la fonction publique au Cameroun, de sécuriser son titre foncier, d&apos;optimiser une installation solaire autonome, de dépanner un smartphone ou de choisir du matériel espresso de précision, nos guides privilégient toujours l&apos;exactitude des sources officielles et l&apos;épreuve du terrain.
+            Fondé avec la conviction que l&apos;information pratique doit être accessible sans jargon et sans zone d&apos;ombre, <strong>Kidenzo Media</strong> structure ses publications autour de 32 pôles d&apos;expertise spécialisés. Qu&apos;il s&apos;agisse de préparer un concours de la fonction publique au Cameroun, de sécuriser son titre foncier, d&apos;optimiser une installation solaire autonome, de dépanner un smartphone ou de choisir du matériel espresso de précision, nos guides privilégient toujours l&apos;exactitude des sources officielles et l&apos;épreuve du terrain.
           </p>
 
           <h2 className="text-2xl font-bold text-slate-900 border-l-4 border-blue-600 pl-3 pt-6">

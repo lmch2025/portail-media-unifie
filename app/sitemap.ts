@@ -5,7 +5,7 @@ import { getAllArticles } from "@/lib/articles";
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.kidenzo.store";
 
-  // Home route & Strategic Campaign Hub
+  // Home route
   const routes: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
@@ -13,15 +13,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "daily",
       priority: 1.0,
     },
-    {
-      url: `${baseUrl}/black-friday`,
-      lastModified: new Date(),
-      changeFrequency: "daily",
-      priority: 0.95,
-    },
   ];
 
-  // 33 Category hubs
+  // 32 Category hubs
   for (const cat of CATEGORIES) {
     routes.push({
       url: `${baseUrl}/${cat.slug}`,
@@ -36,6 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "a-propos",
     "mentions-legales",
     "confidentialite",
+    "conditions-utilisation",
     "affiliation",
     "contact",
   ];
@@ -48,7 +43,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   }
 
-  // All 1,409+ Articles routes
+  // All verified Articles routes
   const articles = getAllArticles();
   for (const art of articles) {
     routes.push({

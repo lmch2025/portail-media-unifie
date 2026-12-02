@@ -1,17 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Link from "next/link";
-import { getBlackFridayPhase } from "@/lib/black-friday-schedule";
+import { useState } from "react";
 
 export default function HostingerBanner() {
   const [copied, setCopied] = useState(false);
-  const [bfActive, setBfActive] = useState(() => getBlackFridayPhase().isActive);
   const coupon = "XVCFABRICNC4";
-
-  useEffect(() => {
-    setBfActive(getBlackFridayPhase(new Date()).isActive);
-  }, []);
 
   const copyCode = () => {
     if (typeof navigator !== "undefined") {
@@ -22,29 +15,18 @@ export default function HostingerBanner() {
   };
 
   return (
-    <div className="my-8 rounded-2xl bg-gradient-to-r from-violet-900 via-indigo-900 to-purple-900 text-white p-6 sm:p-8 shadow-xl relative overflow-hidden border border-violet-700/50">
-      <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+    <div className="my-8 rounded-2xl bg-gradient-to-r from-indigo-900 to-slate-900 text-white p-6 sm:p-8 shadow-md border border-indigo-700/40">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-2 max-w-xl">
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="inline-flex items-center space-x-2 bg-violet-800/80 border border-violet-500/40 text-violet-200 text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full">
-              <span>⚡ Offre Partenaire Officielle Hostinger</span>
-            </div>
-            {bfActive && (
-              <Link
-                href="/black-friday"
-                className="inline-flex items-center space-x-1 bg-amber-400 text-slate-950 text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full hover:bg-amber-300 transition"
-              >
-                <span>🔥 Spécial Black Friday 2026</span>
-              </Link>
-            )}
-          </div>
-          <h3 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
-            {bfActive
-              ? "Black Friday : Jusqu'à -75% + -20% Extra sur VPS & Sites Web"
-              : "-20% Immédiats sur VPS KVM & Hébergement Web"}
+          <span className="inline-block text-xs font-bold uppercase tracking-wider text-indigo-300">
+            Ressource Technique &amp; Hébergement Web
+          </span>
+          <h3 className="text-xl sm:text-2xl font-black tracking-tight text-white">
+            Déployer votre site ou serveur VPS KVM sur Hostinger (-20%)
           </h3>
-          <p className="text-sm text-violet-200 leading-relaxed">
-            Profitez du code promo exclusif pour déployer votre site WordPress ou serveur cloud NVMe ultra-rapide avec nom de domaine et SSL offerts.
+          <p className="text-sm text-slate-300 leading-relaxed">
+            Infrastructure NVMe avec certificat SSL inclus. Remise partenaire via le code{" "}
+            <strong className="text-amber-300 font-mono">{coupon}</strong>.
           </p>
         </div>
 
@@ -52,13 +34,11 @@ export default function HostingerBanner() {
           <button
             onClick={copyCode}
             type="button"
-            className="flex items-center justify-center space-x-2 px-5 py-3.5 rounded-xl bg-violet-800/90 hover:bg-violet-700 active:bg-violet-900 text-white font-mono font-bold text-sm border border-violet-400/40 transition-all min-h-[60px]"
+            className="flex items-center justify-center space-x-2 px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-mono font-bold text-sm border border-white/20 transition min-h-[48px]"
           >
-            <span>
-              Code : <strong className="text-amber-300">{coupon}</strong>
-            </span>
-            <span className="text-xs bg-violet-700 px-2 py-0.5 rounded">
-              {copied ? "✓ Copié !" : "📋 Copier"}
+            <span>{coupon}</span>
+            <span className="text-xs bg-indigo-700 px-2 py-0.5 rounded">
+              {copied ? "✓ Copié" : "Copier"}
             </span>
           </button>
 
@@ -66,9 +46,9 @@ export default function HostingerBanner() {
             href="https://www.hostinger.com?REFERRALCODE=XVCFABRICNC4"
             target="_blank"
             rel="sponsored nofollow noopener noreferrer"
-            className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl font-black text-sm bg-amber-400 hover:bg-amber-300 active:bg-amber-500 text-slate-900 shadow-lg hover:shadow-amber-400/20 transition-all transform hover:-translate-y-0.5 active:translate-y-0 min-h-[60px]"
+            className="inline-flex items-center justify-center px-5 py-3 rounded-xl font-bold text-sm bg-amber-400 hover:bg-amber-300 text-slate-900 shadow-sm transition min-h-[48px]"
           >
-            <span>{bfActive ? "Profiter du Black Friday →" : "Activer l'offre (-20%) →"}</span>
+            <span>Voir les offres →</span>
           </a>
         </div>
       </div>

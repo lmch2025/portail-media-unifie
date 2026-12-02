@@ -3,6 +3,7 @@ export const dynamic = "force-static";
 
 import type { Metadata } from "next";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import ContactForm from "@/components/ContactForm";
 
 export const metadata: Metadata = {
   title: "Contact & Desk Rédactionnel | Kidenzo Media",
@@ -124,6 +125,9 @@ export default function ContactPage() {
             </div>
           </div>
         </div>
+
+        {/* Interactive Contact Form */}
+        <ContactForm />
 
         {/* Physical Locations */}
         <section className="pt-8 border-t border-slate-200">

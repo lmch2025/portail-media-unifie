@@ -3,29 +3,31 @@ export const dynamic = "force-static";
 
 import Link from "next/link";
 import { CATEGORIES } from "@/lib/categories";
-import { getFeaturedArticles } from "@/lib/articles";
+import { getFeaturedArticles, getRecentArticles } from "@/lib/articles";
 import ArticleCard from "@/components/ArticleCard";
-import HostingerBanner from "@/components/HostingerBanner";
-import BlackFridayHomeSpotlight from "@/components/BlackFridayHomeSpotlight";
 
 export default function HomePage() {
   const featured = getFeaturedArticles();
+  const featuredSlugs = new Set(featured.map((a) => a.slug));
+  const recentMore = getRecentArticles(24)
+    .filter((a) => !featuredSlugs.has(a.slug))
+    .slice(0, 6);
 
   return (
     <div className="space-y-16 py-8 sm:py-12">
       {/* Hero Section */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center space-y-6 max-w-4xl mx-auto py-8 sm:py-14">
+        <div className="text-center space-y-6 max-w-4xl mx-auto py-8 sm:py-12">
           <div className="inline-flex items-center space-x-2 bg-blue-50 border border-blue-200 text-blue-700 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-wide">
-            <span>🇨🇲 & 🌍 Portail Média d&apos;Information Officielle &amp; Pratique</span>
+            <span>🇨🇲 &amp; 🌍 Média Indépendant d&apos;Information &amp; Guides Pratiques</span>
           </div>
 
           <h1 className="text-4xl sm:text-6xl font-black text-slate-900 tracking-tight leading-[1.15]">
-            L&apos;Information Claire, les Guides Officiels et les Solutions Vérifiées.
+            L&apos;Information Claire, les Guides Officiels et les Analyses Vérifiées.
           </h1>
 
           <p className="text-lg sm:text-xl text-slate-600 leading-relaxed max-w-3xl mx-auto">
-            Accédez en accès libre aux annales de concours au Cameroun, démarches foncières, tarifs administratifs, dimensionnement solaire, comparatifs tech et guides de voyage.
+            Accédez gratuitement aux guides de concours administratifs, démarches foncières et officielles, ingénierie solaire, comparatifs technologiques et dossiers pratiques rédigés par notre rédaction.
           </p>
 
           {/* Quick Action Badges */}
@@ -36,26 +38,23 @@ export default function HomePage() {
             </Link>
             <Link href="/energie-solaire" className="px-4 py-2 rounded-xl bg-white border border-slate-200 shadow-xs hover:border-blue-500 hover:text-blue-600 transition flex items-center space-x-1.5">
               <span>☀️</span>
-              <span>Solaire &amp; Batteries</span>
+              <span>Énergie Solaire</span>
             </Link>
             <Link href="/emploi" className="px-4 py-2 rounded-xl bg-white border border-slate-200 shadow-xs hover:border-blue-500 hover:text-blue-600 transition flex items-center space-x-1.5">
               <span>💼</span>
-              <span>Offres d&apos;Emploi</span>
+              <span>Emploi &amp; Carrières</span>
             </Link>
-            <Link href="/hebergement-web" className="px-4 py-2 rounded-xl bg-white border border-slate-200 shadow-xs hover:border-blue-500 hover:text-blue-600 transition flex items-center space-x-1.5">
-              <span>⚡</span>
-              <span>Smart Hostinger (-20%)</span>
+            <Link href="/actualite-ia" className="px-4 py-2 rounded-xl bg-white border border-slate-200 shadow-xs hover:border-blue-500 hover:text-blue-600 transition flex items-center space-x-1.5">
+              <span>🤖</span>
+              <span>Actualités Tech &amp; IA</span>
             </Link>
-            <Link href="/gadgets-amazon" className="px-4 py-2 rounded-xl bg-white border border-slate-200 shadow-xs hover:border-blue-500 hover:text-blue-600 transition flex items-center space-x-1.5">
-              <span>🛒</span>
-              <span>Tech Amazon</span>
+            <Link href="/sante-preventive" className="px-4 py-2 rounded-xl bg-white border border-slate-200 shadow-xs hover:border-blue-500 hover:text-blue-600 transition flex items-center space-x-1.5">
+              <span>🩺</span>
+              <span>Santé Préventive</span>
             </Link>
           </div>
         </div>
       </section>
-
-      {/* Planned Black Friday / Cyber Week Spotlight (Auto-expiring) */}
-      <BlackFridayHomeSpotlight />
 
       {/* Featured Articles Section */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -63,35 +62,53 @@ export default function HomePage() {
           <div>
             <span className="text-xs font-black uppercase tracking-wider text-blue-600">À la une aujourd&apos;hui</span>
             <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mt-1">
-              Derniers Guides &amp; Enquêtes Publiés
+              Dossiers &amp; Guides à la Une
             </h2>
           </div>
           <span className="text-xs text-slate-500 mt-2 sm:mt-0 font-medium">
-            Analyses &amp; enquêtes documentées par notre rédaction
+            Enquêtes et fiches pratiques vérifiées par la rédaction
           </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {featured.map((art) => (
             <ArticleCard key={art.slug} article={art} />
           ))}
         </div>
       </section>
 
-      {/* Hostinger Partner Callout */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <HostingerBanner />
-      </section>
+      {/* Latest Published Articles Section */}
+      {recentMore.length > 0 && (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 pb-4 border-b border-slate-200">
+            <div>
+              <span className="text-xs font-black uppercase tracking-wider text-emerald-700">Publications Récentes</span>
+              <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mt-1">
+                Derniers Articles &amp; Analyses
+              </h2>
+            </div>
+            <Link href="/a-propos" className="text-xs text-blue-600 hover:underline mt-2 sm:mt-0 font-bold">
+              Découvrir notre méthodologie éditoriale →
+            </Link>
+          </div>
 
-      {/* All 33 Subdirectories (Chemins) Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {recentMore.map((art) => (
+              <ArticleCard key={art.slug} article={art} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* All 32 Subdirectories (Chemins) Grid */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center space-y-3 mb-12">
-          <span className="text-xs font-black uppercase tracking-wider text-blue-600">Exploration Silotée</span>
+          <span className="text-xs font-black uppercase tracking-wider text-blue-600">Exploration Thématique</span>
           <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
             Les {CATEGORIES.length} Rubriques Thématiques de Kidenzo Media
           </h2>
           <p className="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto">
-            Chaque sous-dossier constitue un pôle d&apos;expertise dédié, optimisé pour les moteurs de recherche et l&apos;expérience utilisateur.
+            Chaque rubrique constitue un pôle d&apos;expertise éditoriale dédié, structuré par nos rédacteurs spécialisés.
           </p>
         </div>
 
@@ -132,26 +149,23 @@ export default function HomePage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="rounded-3xl bg-slate-900 text-white p-8 sm:p-12 shadow-xl border border-slate-800">
           <div className="max-w-3xl space-y-4">
-            <span className="text-xs font-black uppercase tracking-wider text-emerald-400">Garantie Qualité &amp; Transparence</span>
+            <span className="text-xs font-black uppercase tracking-wider text-emerald-400">Charte Éditoriale &amp; Transparence</span>
             <h2 className="text-2xl sm:text-3xl font-black tracking-tight">
-              Des contenus vérifiés sur le terrain, zéro promesse irréaliste.
+              Une rédaction indépendante, des sources officielles vérifiées.
             </h2>
             <p className="text-sm sm:text-base text-slate-400 leading-relaxed">
-              Nos enquêtes administratives s&apos;appuient sur les textes de lois, décrets et barèmes officiels camerounais. Nos guides technologiques résultent de tests réels en conditions tropicales et de benchmarks rigoureux.
+              Nos dossiers administratifs et juridiques s&apos;appuient sur les textes réglementaires et barèmes publics officiels. Nos guides technologiques et analyses terrain sont rédigés avec rigueur et mis à jour régulièrement.
             </p>
-            <div className="pt-4 flex flex-wrap gap-4 text-xs font-bold text-slate-300">
-              <span className="flex items-center space-x-1.5 bg-slate-800 px-3 py-1.5 rounded-lg">
-                <span className="text-emerald-400">✓</span>
-                <span>Sources Officielles Citées</span>
-              </span>
-              <span className="flex items-center space-x-1.5 bg-slate-800 px-3 py-1.5 rounded-lg">
-                <span className="text-emerald-400">✓</span>
-                <span>Conformité E-E-A-T Google</span>
-              </span>
-              <span className="flex items-center space-x-1.5 bg-slate-800 px-3 py-1.5 rounded-lg">
-                <span className="text-emerald-400">✓</span>
-                <span>Assistance WhatsApp Réactive</span>
-              </span>
+            <div className="pt-4 flex flex-wrap gap-3 text-xs font-bold">
+              <Link href="/a-propos" className="bg-slate-800 hover:bg-slate-700 text-white px-4 py-2.5 rounded-lg transition">
+                Découvrir notre équipe éditoriale →
+              </Link>
+              <Link href="/contact" className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-lg transition">
+                Contacter la rédaction
+              </Link>
+              <Link href="/affiliation" className="bg-slate-800 hover:bg-slate-700 text-slate-300 px-4 py-2.5 rounded-lg transition">
+                Transparence &amp; déontologie
+              </Link>
             </div>
           </div>
         </div>
