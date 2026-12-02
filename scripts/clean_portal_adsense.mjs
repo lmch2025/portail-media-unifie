@@ -138,6 +138,9 @@ function cleanContentHtmlPrePass(html, catSlug, slug) {
   // 10. Remove redundant duplicate hero image div right at start of contentHtml if page.tsx already renders featuredImage
   h = h.replace(/^(<div[^>]*>)\s*<div[^>]*text-align:\s*center[^>]*>\s*<img[^>]*>\s*<\/div>/i, '$1');
 
+  // 11. Fix merged "à" spacing bugs (e.g. "à1 500", "àMonsieur", "àl'adresse")
+  h = h.replace(/(\s)à([A-Z0-9]|l'|la\b|le\b|les\b|un\b|une\b|ce\b|cette\b|mon\b|ma\b|vos\b|notre\b|nos\b|tout\b|tous\b|partir\b|jour\b)/g, '$1à $2');
+
   return h.trim();
 }
 
@@ -172,6 +175,15 @@ for (const f of files) {
     // Skip gambling-trigger warning article
     if (key === 'alertes-arnaques/faux-casinos-en-ligne-et-jeux-truques') {
       report.removedCasinoWarning++;
+      continue;
+    }
+
+    // Skip 5 identical generic-template placeholder articles
+    if (
+      (a.contentHtml || '').includes('65% des rejets sont dus à des pièces administratives périmées') ||
+      /Le Guide Pratique, Tarifs R[ée]els et Conseils d'Experts/i.test(a.title || '')
+    ) {
+      report.removedDuplicates++;
       continue;
     }
 
@@ -277,6 +289,31 @@ for (const [catSlug, arr] of keptByCat.entries()) {
   }
 }
 
+// Step 2b: Global frequency maps to strip boilerplate fieldNotes, summary30s, and corrupted/promo FAQs
+const fvCounts = new Map();
+const s0Counts = new Map();
+const faqQCounts = new Map();
+
+for (const arr of keptByCat.values()) {
+  for (const a of arr) {
+    const fv = (a.fieldNotes?.fieldVerdict || '').trim();
+    if (fv) fvCounts.set(fv, (fvCounts.get(fv) || 0) + 1);
+    const s0 = (a.summary30s?.[0] || '').trim();
+    if (s0) s0Counts.set(s0, (s0Counts.get(s0) || 0) + 1);
+    for (const q of (a.faq || [])) {
+      const qt = (q.question || '').trim();
+      if (qt) faqQCounts.set(qt, (faqQCounts.get(qt) || 0) + 1);
+    }
+  }
+}
+
+report.purgedBoilerplateFieldNotes = 0;
+report.purgedBoilerplateSummary30s = 0;
+report.purgedCorruptedOrBoilerplateFaqItems = 0;
+
+const PROMO_OR_BAD_SUMMARY_RE = /^(Encyclopedie Wikimedia|National Geographic|Agence Nationale|Direction Generale|Click the official Amazon|Conception robuste et ergonomique|Points cl[ée]s v[ée]rifi[ée]s par nos experts)/i;
+const PROMO_FAQ_RE = /(o[ùu] acc[ée]der au lien officiel|where can i buy|comment obtenir une assistance ou un devis|lien officiel v[ée]rifi[ée]|o[ùu] commander|frequently asked questions where can i buy|link official|plateforme officielle)/i;
+
 const allIndexItems = [];
 const summary = {};
 
@@ -311,6 +348,49 @@ for (const [catSlug, arr] of keptByCat.entries()) {
     // Clean affiliateType if somehow casino
     if (cleanItem.affiliateType === 'casino') {
       cleanItem.affiliateType = 'guide_methodologique';
+    }
+
+    // Purify fieldNotes: remove boilerplate shared across >= 2 articles
+    const fv = (cleanItem.fieldNotes?.fieldVerdict || '').trim();
+    if (fv && (fvCounts.get(fv) || 0) >= 2) {
+      delete cleanItem.fieldNotes;
+      report.purgedBoilerplateFieldNotes++;
+    }
+
+    // Purify summary30s: remove source-citations, promo instructions, or >= 3x repeated bullets
+    if (Array.isArray(cleanItem.summary30s)) {
+      const origLen = cleanItem.summary30s.length;
+      const firstItem = (cleanItem.summary30s[0] || '').trim();
+      if (PROMO_OR_BAD_SUMMARY_RE.test(firstItem) || (s0Counts.get(firstItem) || 0) >= 3) {
+        cleanItem.summary30s = [];
+      } else {
+        cleanItem.summary30s = cleanItem.summary30s
+          .map((s) => fixMojibake(s).replace(/(\s)à([A-Z0-9])/g, '$1à $2').trim())
+          .filter((s) => s.length >= 15 && s.length <= 280 && !PROMO_OR_BAD_SUMMARY_RE.test(s) && !/button above|bouton ci-dessus/i.test(s));
+      }
+      if (origLen > 0 && cleanItem.summary30s.length === 0) {
+        report.purgedBoilerplateSummary30s++;
+      }
+    }
+
+    // Purify faq: remove corrupted (>220 char questions), promo FAQs, or >= 3x repeated FAQs, and fix spacing
+    if (Array.isArray(cleanItem.faq)) {
+      const hasInlineFaq = /Questions fr[ée]quentes|Frequently Asked Questions|Foire aux questions|id="faq"/i.test(cleanItem.contentHtml);
+      const filteredFaq = [];
+      for (const itemFaq of cleanItem.faq) {
+        const q = fixMojibake(itemFaq.question || '').replace(/(\s)à([A-Z0-9])/g, '$1à $2').trim();
+        const ans = fixMojibake(itemFaq.answer || '').replace(/(\s)à([A-Z0-9])/g, '$1à $2').trim();
+        const isCorrupted = q.length < 10 || q.length > 220 || /Foire Aux Questions \(FAQ\)/i.test(q);
+        const isPromo = PROMO_FAQ_RE.test(q) || /https:\/\/(?:www\.amazon|www\.hostinger|booking\.stay22|wa\.me)/i.test(ans);
+        const isRepeated = (faqQCounts.get((itemFaq.question || '').trim()) || 0) >= 3;
+        if (isCorrupted || isPromo || isRepeated || !ans) {
+          report.purgedCorruptedOrBoilerplateFaqItems++;
+          continue;
+        }
+        filteredFaq.push({ question: q, answer: ans });
+      }
+      // If contentHtml already contains its own full FAQ section, avoid rendering a duplicate JSON FAQ unless needed
+      cleanItem.faq = hasInlineFaq ? [] : filteredFaq;
     }
 
     report.finalCount++;

@@ -26,7 +26,7 @@
   "concours": {
     "blogNum": 1,
     "categorySlug": "concours",
-    "count": 36,
+    "count": 35,
     "file": "concours.json"
   },
   "cybersecurite-web": {
@@ -50,7 +50,7 @@
   "emploi": {
     "blogNum": 4,
     "categorySlug": "emploi",
-    "count": 32,
+    "count": 31,
     "file": "emploi.json"
   },
   "energie-solaire": {
@@ -92,7 +92,7 @@
   "info-pratique": {
     "blogNum": 3,
     "categorySlug": "info-pratique",
-    "count": 32,
+    "count": 31,
     "file": "info-pratique.json"
   },
   "informatique-depannage": {
@@ -158,7 +158,7 @@
   "tarifs-demarches": {
     "blogNum": 2,
     "categorySlug": "tarifs-demarches",
-    "count": 35,
+    "count": 34,
     "file": "tarifs-demarches.json"
   },
   "tests-produits": {
@@ -182,7 +182,7 @@
   "visas": {
     "blogNum": 5,
     "categorySlug": "visas",
-    "count": 37,
+    "count": 36,
     "file": "visas.json"
   },
   "voyages-monde": {

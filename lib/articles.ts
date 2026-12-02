@@ -120,26 +120,34 @@ export function getArticleBySlug(categorySlug: string, slug: string): Article | 
   return articles.find((a) => a.slug === slug);
 }
 
+const PROMO_TITLE_RE = /black[- ]friday|cyber[- ]monday|code promo|promo fin/i;
+
 export function getFeaturedArticles(): ArticleIndexItem[] {
   const all = getAllArticles();
   const priorityCategories = [
     "concours",
+    "foncier-terrains",
     "energie-solaire",
-    "emploi",
-    "hebergement-web",
-    "espresso-cafe",
-    "gadgets-amazon",
+    "immobilier-logement",
+    "sante-preventive",
+    "cybersecurite-web",
   ];
+
+  const isEditorialQuality = (a: ArticleIndexItem) =>
+    !PROMO_TITLE_RE.test(a.title) && !PROMO_TITLE_RE.test(a.slug) && a.wordCount >= 550;
 
   const picked: ArticleIndexItem[] = [];
   for (const cat of priorityCategories) {
-    const found = all.find((a) => a.categorySlug === cat);
+    const found =
+      all.find((a) => a.categorySlug === cat && isEditorialQuality(a) && /[éèêàç]/i.test(a.title)) ||
+      all.find((a) => a.categorySlug === cat && isEditorialQuality(a)) ||
+      all.find((a) => a.categorySlug === cat);
     if (found) picked.push(found);
   }
 
   for (const a of all) {
     if (picked.length >= 6) break;
-    if (!picked.some((p) => p.slug === a.slug)) {
+    if (isEditorialQuality(a) && !picked.some((p) => p.slug === a.slug)) {
       picked.push(a);
     }
   }
@@ -149,5 +157,24 @@ export function getFeaturedArticles(): ArticleIndexItem[] {
 
 export function getRecentArticles(limit: number = 12): ArticleIndexItem[] {
   const all = getAllArticles();
-  return all.slice(0, limit);
+  const clean = all.filter(
+    (a) => !PROMO_TITLE_RE.test(a.title) && !PROMO_TITLE_RE.test(a.slug) && a.wordCount >= 500
+  );
+  // Diversify across categories so the homepage showcases broad editorial depth
+  const diverse: ArticleIndexItem[] = [];
+  const usedCats = new Set<string>();
+  for (const a of clean) {
+    if (diverse.length >= limit) break;
+    if (!usedCats.has(a.categorySlug)) {
+      usedCats.add(a.categorySlug);
+      diverse.push(a);
+    }
+  }
+  for (const a of clean) {
+    if (diverse.length >= limit) break;
+    if (!diverse.some((d) => d.slug === a.slug)) {
+      diverse.push(a);
+    }
+  }
+  return diverse;
 }
